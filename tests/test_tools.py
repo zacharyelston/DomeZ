@@ -103,6 +103,18 @@ def test_polyhedra_counts_and_euler():
         assert np.allclose(np.linalg.norm(vertices, axis=1), 1.0), f"{kind} vertices are not on the unit sphere"
 
 
+def test_polyhedron_faces_point_outward():
+    for kind in ('tetrahedron', 'cube', 'octahedron', 'dodecahedron', 'icosahedron', 'stella_octangula'):
+        for frequency in (1, 2, 3):
+            mesh = PolyhedraGenerator(kind, frequency=frequency).generate()
+            vertices = np.array([v.to_tuple() for v in mesh.vertices])
+            triangles = vertices[np.array(mesh.faces) - 1]  # OBJ indices start at 1
+            # Each face and the origin form a tetrahedron. Check each signed volume
+            # so a single reversed face cannot hide in a positive total.
+            volumes = np.linalg.det(triangles) / 6
+            assert np.all(volumes > 0), f"{kind} {frequency}V has a non-outward face"
+
+
 def test_subdivided_icosahedron():
     _, vertices, faces = solid('icosahedron', 3)
     assert (len(vertices), len(faces)) == (92, 180)

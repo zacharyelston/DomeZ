@@ -36,10 +36,10 @@ class PolyhedraGenerator:
         
         # 4 triangular faces
         faces = [
-            (0, 2, 1),
-            (0, 1, 3),
-            (0, 3, 2),
-            (1, 2, 3),
+            (0, 1, 2),
+            (0, 3, 1),
+            (0, 2, 3),
+            (1, 3, 2),
         ]
         
         return vertices, faces
@@ -60,17 +60,17 @@ class PolyhedraGenerator:
         # 6 square faces (split into triangles)
         faces = [
             # Bottom
-            (0, 1, 2), (0, 2, 3),
+            (0, 2, 1), (0, 3, 2),
             # Top
-            (4, 6, 5), (4, 7, 6),
+            (4, 5, 6), (4, 6, 7),
             # Front
-            (0, 5, 1), (0, 4, 5),
+            (0, 1, 5), (0, 5, 4),
             # Back
-            (2, 7, 3), (2, 6, 7),
+            (2, 3, 7), (2, 7, 6),
             # Left
-            (0, 3, 7), (0, 7, 4),
+            (0, 7, 3), (0, 4, 7),
             # Right
-            (1, 5, 6), (1, 6, 2),
+            (1, 6, 5), (1, 2, 6),
         ]
         
         return vertices, faces
@@ -186,16 +186,16 @@ class PolyhedraGenerator:
         # Normalize to unit sphere
         vertices = [v.normalize() for v in vertices]
         
-        # Faces from first tetrahedron
+        # The second tetrahedron is inverted, so its winding is reversed.
         faces = [
-            (0, 2, 1),  # Tetra1 faces
-            (0, 1, 3),
-            (0, 3, 2),
-            (1, 2, 3),
-            (4, 5, 6),  # Tetra2 faces
-            (4, 6, 7),
-            (4, 7, 5),
-            (5, 7, 6),
+            (0, 1, 2),  # Tetra1 faces
+            (0, 3, 1),
+            (0, 2, 3),
+            (1, 3, 2),
+            (4, 6, 5),  # Tetra2 faces
+            (4, 7, 6),
+            (4, 5, 7),
+            (5, 6, 7),
         ]
         
         return vertices, faces
